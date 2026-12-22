@@ -1,0 +1,3 @@
+/* Prices and the PUBLIC licence key live here only. licence-tool.mjs fills PUBLIC_KEY. */
+const CONFIG={monthly:'Proposed: US$1.50/month (not yet available)',lifetime:'Proposed: US$15–20 once (not yet available)',PUBLIC_KEY:null,PAYMENT_COLLECTION_READY:false};
+const TEMPLATES=[{name:'Grocery retailer',categories:['Stock transport','Rent','Electricity','Packaging']},{name:'Clothing reseller',categories:['Transport','Stall fee','Data','Packaging']},{name:'Food vendor',categories:['Ingredients','Gas','Stall fee','Transport']},{name:'Freelancer or contractor',categories:['Data','Software','Materials','Transport']},{name:'Household',categories:['Food','Transport','Rent','School','Electricity','Health']}];
