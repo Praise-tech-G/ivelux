@@ -33,7 +33,7 @@ const daily=()=>{const show=(h,a)=>a.length?card(t(h),a.join('<br>')):'';
  const owe=db.debts.filter(d=>d.dir==='in'&&left(d)>0).slice(0,3).map(d=>`${esc(d.n)}: <b>${money(d.cur,left(d))}</b>`);
  const low=db.batches.filter(b=>b.left<=Math.max(2,b.qty*.2)&&!db.batches.some(x=>x!==b&&x.name===b.name&&x.left>b.left)).slice(-3).map(b=>`${esc(b.name)}: ${b.left} left`);
  const next=db.bills.filter(b=>b.due&&!b.completed).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,1).map(b=>`${esc(b.name)}: <b>${money(b.cur,b.amt)}</b>, ${nice(b.due)}`);
- return show('Who owes you',owe)+(sells()?show('Restock soon',low):'')+show('Next bill',next)};
+ return card(t('Who owes you'),owe.length?owe.join('<br>'):t('Nothing right now'))+(sells()?show('Restock soon',low):'')+show('Next bill',next)};
 
 const reminder=()=>{const has=db.money.length||db.debts.length||db.batches.length;
  return has&&Date.now()-load('backed',0)>7*864e5?card(t('Back up your records'),'<p>A lost phone loses anything not backed up.</p>'+btn('backup',t('Back up now'),'','v18-chip on')):''};
