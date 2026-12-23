@@ -71,8 +71,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .v18-tiles button,.v18-chip{border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--blue);padding:14px 10px;font-weight:700}
 .v18-chip{padding:8px 12px;margin:0 6px 6px 0}.v18-chip.on{background:var(--blue);color:#fff}
 .v18-link{display:block;border:0;background:none;color:var(--blue);padding:8px 0}
+html body{font-size:17px}body small{font-size:14px!important}body nav span{font-size:13px}.v16-eyebrow,[data-a=mode]{display:none!important}
 button.go,.v18-card button.go{background:#0a63e6;color:#fff;border-radius:12px}
 .v16-nav button.on{color:#0a63e6}#add{background:#0a63e6;color:#fff}
 </style>`);
+/* One readable light theme: the old night colours clashed with the new ones. */
+document.documentElement.removeAttribute('data-d');document.documentElement.style.colorScheme='light';
 draw();
 })();
